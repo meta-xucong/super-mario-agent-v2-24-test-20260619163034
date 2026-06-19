@@ -1,0 +1,24 @@
+name: Alchemy Static Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  static-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run static artifact checks
+        run: |
+          if [ -f tests/static_checks.js ]; then
+            node tests/static_checks.js
+          else
+            node -e "const fs=require('fs'); if(!fs.existsSync('index.html')) { throw new Error('index.html missing'); } const html=fs.readFileSync('index.html','utf8'); if(!/<canvas|<main|id=['\"]app['\"]/.test(html)) { throw new Error('No browser artifact root detected'); }"
+          fi
