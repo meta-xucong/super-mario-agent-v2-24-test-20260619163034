@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunny Ridge Run</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #20394d;
+        color: #102030;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0)),
+          #20394d;
+      }
+
+      main {
+        width: min(100vw, 1120px);
+        padding: 18px;
+      }
+
+      .shell {
+        display: grid;
+        gap: 12px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        color: #f7fbff;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.1rem, 2.6vw, 1.8rem);
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+        font-size: 0.9rem;
+        color: #dfefff;
+      }
+
+      .controls span {
+        white-space: nowrap;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: calc(100vh - 110px);
+        border: 4px solid #f7fbff;
+        background: #6fb7ff;
+        box-shadow: 0 18px 38px rgba(4, 14, 24, 0.32);
+      }
+
+      @media (max-width: 640px) {
+        main {
+          padding: 10px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .controls {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="shell">
+        <div class="topbar">
+          <h1>Sunny Ridge Run</h1>
+          <div class="controls" aria-label="Keyboard controls">
+            <span>Move: A/D or arrows</span>
+            <span>Jump: Space/W/Up</span>
+            <span>Pause: P</span>
+            <span>Restart: R</span>
+          </div>
+        </div>
+        <canvas id="game" width="960" height="540" aria-label="Playable retro platform level"></canvas>
+      </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
